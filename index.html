@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>try{if(sessionStorage.getItem('castia.resetScrollTop')==='1'){history.scrollRestoration='manual';addEventListener('pageshow',()=>{scrollTo(0,0);sessionStorage.removeItem('castia.resetScrollTop');},{once:true});}}catch{}</script>
+<title>Chestia</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon-snNiKR_d.svg">
+<link rel="shortcut icon" href="./assets/favicon-snNiKR_d.svg">
+<meta name="claude:search" content="Chestia is a Minecraft style loot chest game for Castia SMP. Open a 3D chest, watch a CSGO style reel and collect custom Mithril items across rarity tiers, with sounds, odds, a collection vault and light and dark themes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<script>try{const p=JSON.parse(localStorage.getItem('castia.preferences')||'{}'),d=document.documentElement;if(p.theme)d.dataset.theme=p.theme;if(p.season)d.dataset.season=p.season;}catch{}</script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B51bL_N8.css">
+</head>
+<body>
+<div id="loader" aria-live="polite" aria-label="Preparing the chest" style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:rgb(var(--base,10 12 16));transition:opacity .35s ease,visibility .35s">
+  <div class="loaderCard"><div class="loaderBrand"><span class="loaderSigil" aria-hidden="true">C</span><div><b>CHESTIA</b><small>VAULT PREPARATION</small></div></div><div class="loaderChest" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="loaderTitle">Setting the chest in place</b><div class="loaderTrack"><i></i></div><small class="loaderHint">Loading its contents…</small></div>
+</div>
+<style>@keyframes ld{50%{opacity:.35;translate:0 -2px}}#loader.done{opacity:0;visibility:hidden;pointer-events:none}.loaderCard{border:3px solid rgb(var(--line,125 125 125));background:rgb(var(--surface,32 34 38));width:min(310px,100vw - 36px);color:var(--ink,#f4f0e9);font-family:var(--mono,monospace);justify-items:center;gap:13px;padding:20px 20px 18px;display:grid;box-shadow:6px 6px #00000073}.loaderBrand{border-bottom:2px solid rgb(var(--line,125 125 125)/.55);align-items:center;gap:10px;width:100%;padding-bottom:12px;display:flex}.loaderSigil{color:#241a10;width:34px;height:34px;font:900 20px var(--head,sans-serif);background:#d2aa68;border:2px solid #87683e;place-items:center;display:grid;box-shadow:3px 3px #634827}.loaderBrand b,.loaderBrand small{display:block}.loaderBrand b{font:900 13px var(--head,sans-serif);letter-spacing:.05em}.loaderBrand small,.loaderHint{color:var(--muted,#918a82);font:700 9px var(--mono,monospace);letter-spacing:.12em}.loaderChest{background:#211e1a;border:3px solid #75634c;grid-template-rows:repeat(3,12px);grid-template-columns:repeat(3,12px);gap:2px;margin:5px 0;padding:8px;display:grid;box-shadow:4px 4px #0006}.loaderChest i{background:#a67a42;animation:.8s steps(2,end) infinite ld}.loaderChest i:nth-child(3n){background:#cfaa67}.loaderChest i:nth-child(2),.loaderChest i:nth-child(5),.loaderChest i:nth-child(8){animation-delay:.15s}.loaderTitle{font:800 13px var(--head,sans-serif);text-align:center}.loaderTrack{border:2px solid rgb(var(--line,125 125 125));background:rgb(var(--base,10 12 16));width:100%;height:9px;overflow:hidden}.loaderTrack i{background:#c69b5d;width:38%;height:100%;animation:1.6s steps(7,end) infinite loadTrack;display:block}@keyframes loadTrack{0%{translate:-105%}to{translate:280%}}@media (prefers-reduced-motion:reduce){.loaderChest i,.loaderTrack i{animation-duration:3s}}</style>
+<script>window.castiaLoaderStarted=performance.now();setTimeout(()=>{if(document.documentElement.dataset.gameReady)return;document.documentElement.dataset.gameReady='fallback';window.dispatchEvent(new Event('castia:ready'));const l=document.getElementById('loader');if(l){l.classList.add('done');setTimeout(()=>l.remove(),400);}},20000);</script>
+<div class="tools">
+  <button class="icon" id="help" aria-label="Keyboard shortcuts" aria-expanded="false" title="Shortcuts (?)" data-tip="Keyboard shortcuts"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M5 3h6v2H5zM10 5h2v3h-2zM7 7h3v2H7zM7 9h2v2H7zM7 12h2v2H7zM4 4h2v2H4z"/></svg></button>
+  <button class="icon" id="sound" aria-label="Sound" aria-pressed="true" data-tip="Toggle sound"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2 5h3v6H2zM5 4h1v8H5zM6 3h1v10H6zM7 2h1v12H7z"/><path class="wave" d="M9 5h1v1H9zM10 6h1v4h-1zM9 10h1v1H9zM11 2h1v1h-1zM12 3h1v1h-1zM13 4h1v8h-1zM12 12h1v1h-1zM11 13h1v1h-1z"/><path class="mute" d="M10 6h1v1h-1zM11 7h1v1h-1zM12 8h1v1h-1zM13 9h1v1h-1zM14 10h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM11 9h1v1h-1zM10 10h1v1h-1z"/></svg></button>
+  <button class="icon" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path class="sun" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1zM7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2H13zM3 3h1v1H3zM12 3h1v1h-1zM3 12h1v1H3zM12 12h1v1h-1z"/><path class="moon" d="M8 2h3v1H9v1H8v1H7v2H6v3h1v2h1v1h2v1h3v1H8v-1H6v-1H5v-2H4v-1H3V6h1V5h1V3h3z"/></svg></button>
+  <button class="icon" id="season" type="button" aria-label="Christmas theme" aria-pressed="false" data-tip="Christmas theme"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="star" d="M7 0h2v1h1v1H9v1H7V2H6V1h1z"/><path class="tree" d="M7 3h2v1h1v1h1v1H9v1h2v1h1v1h1v1h-3v1h2v1h1v1H2v-1h1v-1h2v-1H3V9h1V8h1V7h2V6H5V5h1V4h1z"/><path class="bauble" d="M7 5h1v1H7zM9 8h1v1H9zM6 9h1v1H6zM10 12h1v1h-1zM5 12h1v1H5z"/><path class="trunk" d="M7 13h2v3H7z"/></svg></button>
+  <button class="icon" id="music" type="button" aria-label="Christmas music" aria-pressed="true" data-tip="Toggle Christmas music"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="musicNote" d="M9 1h5v9h-2V4H9zM3 9h2v3H3zM2 12h4v2H2zM11 10h2v2h-2zM10 12h4v2h-4z"/><path class="musicMute" d="M2 2h2v2h2v2h2v2h2v2h2v2h2v2h-2v-2h-2v-2H8V8H6V6H4V4H2z"/></svg></button>
+  <button class="icon fullscreenCtl" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen" data-tip="Enter fullscreen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="enter" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/><path class="exit" d="M3 1h2v4h4v2H3zM11 1h2v6H7V5h4zM3 9h6v2H5v4H3zM7 9h6v6h-2v-4H7z"/></svg></button>
+</div>
+<div id="helpPop" class="helpPop" role="dialog" aria-label="Keyboard shortcuts" hidden>
+  <strong>Shortcuts</strong>
+  <ul>
+    <li><kbd>Space</kbd><span>Open chest / Skip spin</span></li>
+    <li><kbd>Q</kbd><span>Toggle Quick open</span></li>
+    <li><kbd>M</kbd><span>Mute / Unmute sound</span></li>
+    <li><kbd>T</kbd><span>Switch Light / Dark theme</span></li>
+    <li><kbd>X</kbd><span>Christmas theme on / off</span></li>
+    <li><kbd>H</kbd><span>Show / hide HUD</span></li>
+    <li><kbd>?</kbd><span>Toggle this legend</span></li>
+  </ul>
+</div>
+
+<main>
+  <div class="hero">
+    <div class="stage" id="stage">
+      <i class="glow a"></i><i class="glow b"></i><i class="glow d"></i>
+      <h1 class="title" id="title"><span>Chestia</span></h1>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <div class="vignette"></div>
+      <div class="pad" aria-hidden="true"></div>
+      <div class="reel" id="reel" aria-hidden="true"><div class="strip" id="strip"></div></div>
+      <div class="marker" id="marker"></div>
+      <button class="chestBox" id="chestBox" aria-label="Open the chest">
+        <span class="rig"><span class="float"><span class="chest" id="chest">
+          <span class="box base"><span class="face front"></span><span class="face back"></span><span class="face left"></span><span class="face right"></span><span class="face floor"></span><span class="face bed"></span><span class="loot" id="loot"></span></span>
+          
+          <span class="box lid"><span class="face front"><span class="latch"><b></b><b></b><b></b><b></b></span></span><span class="face back"></span><span class="face left"></span><span class="face right"></span><span class="face roof"></span><span class="face under"></span></span>
+        </span></span></span>
+      </button>
+    </div>
+    <div class="controls">
+      <button class="open" id="open" aria-keyshortcuts="Space">Open chest</button>
+      <button class="toggle" id="open3" type="button">Unlock ×3 · 400</button>
+      <label class="toggle"><input type="checkbox" id="quick">Quick open</label>
+    </div>
+    <div class="wrap" style="width:100%;position:relative">
+      <dl class="ledger">
+        <div><dt>Chests opened</dt><dd id="sOpened">0</dd></div>
+        <div><dt>Collection</dt><dd id="sGot"></dd><div class="meter"><i id="meter"></i></div></div>
+        <div><dt>Best pull</dt><dd id="sBest">None yet</dd></div>
+        <div><dt>Prismatics</dt><dd id="sPris">0</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p id="said" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+  <section class="wrap">
+    <div class="head"><h2 class="s">Recent Pulls</h2></div>
+    <div class="history" id="history"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="head"><div><h2 class="s">The Vault</h2><p>Every Mithril item in the chest. Items light up once you pull them.</p></div></div>
+    <div class="odds" id="odds" role="group" aria-label="Choose a tier"></div>
+    <div class="vault"><div class="sets" id="sets"></div><aside class="inspect" id="inspect" aria-live="polite"></aside></div>
+  </section>
+</main>
+<footer><div class="wrap"><p class="footNote">A fan-made mini game for Castia SMP. Odds are made up for this page and do not reflect in-game drop rates.</p><div class="resetRow"><button class="ghost" id="clear" hidden>Reset progress</button><button class="ghost" id="exp">Download save</button><button class="ghost" id="imp">Load save</button><input type="file" id="impFile" accept=".json" hidden></div></div></footer>
+<dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <form class="ask" method="dialog">
+    <h2 id="confirmTitle">Reset all progress?</h2>
+    <p id="confirmText">This erases your pulls, collection, dust, achievements and chest skins. It can't be undone.</p>
+    <div class="askActs"><button id="wipe" value="reset">Reset everything</button><button id="keep" value="keep" autofocus>Keep my progress</button></div>
+  </form>
+</dialog>
+<dialog id="prestigeConfirm" aria-labelledby="prestigeTitle" aria-describedby="prestigeText">
+  <form class="ask" method="dialog">
+    <h2 id="prestigeTitle">Prestige and reset everything?</h2>
+    <p id="prestigeText">This becomes your next prestige rank. It resets your collection, opens, best pull, history, dust, luck, spares, variants and Triple Open — that can't be undone. Your prestige bonus grows, and settings, pins, chest skins, achievements and your daily streak stay.</p>
+    <div class="askActs">
+      <button class="icon" id="prestigeKeep" type="submit" value="keep" aria-label="Cancel and keep my progress" title="Cancel and keep my progress" autofocus>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 2l11 12M13 2L2 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+      </button>
+      <button class="icon" id="prestigeYes" type="submit" value="prestige" aria-label="Reset and prestige" title="Reset and prestige">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 8l4 4L14 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="win" aria-labelledby="winName">
+  <div class="veil"></div><div class="rays"></div><div class="rays two"></div>
+  <div id="rings"></div>
+  <div class="prize" id="prize"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="text/javascript"  src="js/config.js"></script>
+<script type="text/javascript"  src="js/perf.js"></script>
+<script type="text/javascript"  src="js/fx-pool.js"></script>
+<script type="text/javascript"  src="js/frames.js"></script>
+<script type="text/javascript"  src="js/item-keys.js"></script>
+<script>
+  // The standalone file:// build needs data URLs for canvas pixel reads.
+  // Hosted HTTP(S) builds skip this large optional bundle and use PNG files.
+  if (location.protocol === 'file:') {
+    document.write('<script type="text/javascript" vite-ignore src="js/item-assets.js"><\/script>');
+  }
+</script>
+<script type="text/javascript"  src="js/items.js"></script>
+<script type="text/javascript"  src="js/state.js"></script>
+<script type="text/javascript"  src="js/audio.js"></script>
+<script type="text/javascript"  src="js/reel.js"></script>
+<script type="text/javascript"  src="js/stats.js"></script>
+<script type="text/javascript"  src="js/particles.js"></script>
+<script type="text/javascript"  src="js/vault.js"></script>
+<script type="text/javascript"  src="js/chest-loot.js"></script>
+<script type="text/javascript"  src="js/forge-sounds.js"></script>
+<script type="text/javascript"  src="js/collection.js"></script>
+<script type="text/javascript"  src="js/progress.js"></script>
+<script type="text/javascript"  src="js/spotlight.js"></script>
+<script type="text/javascript"  src="js/chest-3d.js"></script>
+<script type="text/javascript"  src="js/transitions.js"></script>
+<script type="text/javascript"  src="js/item-viewer.js"></script>
+<script type="text/javascript"  src="js/achievements.js"></script>
+<script type="text/javascript"  src="js/prestige.js"></script>
+<script type="text/javascript"  src="js/rarity-pity.js"></script>
+<script type="text/javascript"  src="js/prism.js"></script>
+<script type="text/javascript"  src="js/ceremony.js"></script>
+<script type="text/javascript"  src="js/prestige-ghoul.js"></script>
+<script type="text/javascript"  src="js/prestige-wraith.js"></script>
+<script type="text/javascript"  src="js/prestige-harpy.js"></script>
+<script type="text/javascript"  src="js/prestige-wyvern.js"></script>
+<script type="text/javascript"  src="js/prestige-hydra.js"></script>
+<script type="text/javascript"  src="js/prestige-fx.js"></script>
+<script type="text/javascript"  src="js/variants.js"></script>
+<script type="text/javascript"  src="js/smithy.js"></script>
+<script type="text/javascript"  src="js/backup.js"></script>
+<script type="text/javascript"  src="js/vault-filters.js"></script>
+<script type="text/javascript"  src="assets/vendor/skinview3d-armor.bundle.js"></script>
+<script type="text/javascript"  src="js/loadout.js"></script>
+<script type="text/javascript"  src="js/chest-shapes.js"></script>
+<script type="text/javascript"  src="js/chest-panels.js"></script>
+<script type="text/javascript"  src="js/christmas.js"></script>
+<script type="text/javascript"  src="js/smithy-ui.js"></script>
+<script type="text/javascript"  src="js/forge3d.js"></script>
+<script type="text/javascript"  src="js/reveal3d.js"></script>
+<script type="text/javascript"  src="js/armoury.js"></script>
+<script type="text/javascript"  src="js/showcase.js"></script>
+<script type="text/javascript"  src="js/reel-fx.js"></script>
+<script type="text/javascript"  src="js/pixel-fx.js"></script>
+<script type="text/javascript"  src="js/multi-open.js"></script>
+<script type="text/javascript"  src="js/tooltip.js"></script>
+<script type="text/javascript"  src="js/to-top.js"></script>
+<script type="text/javascript"  src="js/scroll-lock.js"></script>
+<script type="text/javascript"  src="js/single-open-mixer.js"></script>
+<script type="text/javascript"  src="js/pixel-field.js"></script>
+<script type="text/javascript"  src="js/fullscreen.js"></script>
+<script type="text/javascript"  src="js/onboarding.js"></script>
+<script type="text/javascript"  src="js/theme-music.js"></script>
+<script type="text/javascript"  src="js/xmas-music.js"></script>
+<script type="text/javascript"  src="js/icons.js"></script>
+</body>
+</html>
