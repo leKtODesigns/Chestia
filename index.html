@@ -10,7 +10,7 @@
 <link rel="shortcut icon" href="./assets/favicon-snNiKR_d.svg">
 <meta name="claude:search" content="Chestia is a Minecraft style loot chest game for Castia SMP. Open a 3D chest, watch a CSGO style reel and collect custom Mithril items across rarity tiers, with sounds, odds, a collection vault and light and dark themes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
-<script>try{const p=JSON.parse(localStorage.getItem('castia.preferences')||'{}'),d=document.documentElement;if(p.theme)d.dataset.theme=p.theme;if(p.season)d.dataset.season=p.season;}catch{}</script>
+<script>try{const p=JSON.parse(localStorage.getItem('castia.preferences')||'{}'),d=document.documentElement;if(p.theme)d.dataset.theme=p.theme;if(Object.prototype.hasOwnProperty.call(p,'season')){if(p.season)d.dataset.season=p.season;}else d.dataset.season='christmas';}catch{document.documentElement.dataset.season='christmas';}</script>
   <link rel="stylesheet" crossorigin href="./assets/index-B51bL_N8.css">
 </head>
 <body>
