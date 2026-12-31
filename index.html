@@ -8,10 +8,10 @@
 <link rel="preload" href="./fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
-<script>try{const p=JSON.parse(localStorage.getItem('castia.preferences')||'{}'),d=document.documentElement;if(p.theme)d.dataset.theme=p.theme;const n=new Date(),m=n.getMonth(),day=n.getDate(),cal=m===11&&day<=29?'christmas':(m===11&&day>=30)||(m===0&&day<=2)?'newyear':'';const s=Object.prototype.hasOwnProperty.call(p,'season')?p.season:cal;if(s)d.dataset.season=s;}catch{}</script>
-<style>@font-face{font-family:Unbounded Variable;src:url(fonts/unbounded.woff2)format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Geist Mono Variable;src:url(fonts/geist-mono.woff2)format("woff2");font-weight:100 900;font-display:swap}:root{--base:239 231 217;--surface:248 242 232;--ink:#1b1814;--muted:#6b6259;--line:83 70 55;--head:"Unbounded Variable","Unbounded",sans-serif;--mono:"Geist Mono Variable","Geist Mono",ui-monospace,monospace}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--base:10 12 16;--surface:18 21 26;--ink:#f7f4ef;--muted:#918a82;--line:255 255 255}}:root[data-theme=dark]{--base:10 12 16;--surface:18 21 26;--ink:#f7f4ef;--muted:#918a82;--line:255 255 255}:root[data-season=christmas]{--base:218 230 235;--surface:248 251 251;--ink:#132621;--muted:#4d625c;--line:40 82 80}@media (prefers-color-scheme:dark){:root[data-season=christmas]:not([data-theme=light]){--base:7 16 26;--surface:15 34 35;--ink:#f4f8f6;--muted:#8ea59f;--line:196 232 222}}:root[data-season=christmas][data-theme=dark]{--base:7 16 26;--surface:15 34 35;--ink:#f4f8f6;--muted:#8ea59f;--line:196 232 222}:root[data-season=newyear]{--base:242 238 228;--surface:252 250 245;--ink:#161a2b;--muted:#585f78;--line:48 56 92}@media (prefers-color-scheme:dark){:root[data-season=newyear]:not([data-theme=light]){--base:9 11 22;--surface:17 21 38;--ink:#f6f2e8;--muted:#9893a8;--line:230 206 148}}:root[data-season=newyear][data-theme=dark]{--base:9 11 22;--surface:17 21 38;--ink:#f6f2e8;--muted:#9893a8;--line:230 206 148}html:not([data-game-ready]){overscroll-behavior:none;overflow:hidden}html:not([data-game-ready]) body{width:100%;position:fixed;inset:0;overflow:hidden}#loader{touch-action:none;overflow:hidden}@keyframes ld{50%{opacity:.35;translate:0 -2px}}html:not([data-game-ready]),html:not([data-game-ready]) body{overscroll-behavior:none;scrollbar-width:none;height:100%;overflow:hidden!important}html:not([data-game-ready]) body>:not(#loader){contain:paint;max-width:100vw}#loader{touch-action:none;height:100dvh;overflow:hidden}#loader.done{opacity:0;visibility:hidden;pointer-events:none}.loaderCard{border:3px solid rgb(var(--line,125 125 125));background:rgb(var(--surface,32 34 38));width:min(310px,100vw - 36px);color:var(--ink,#f4f0e9);font-family:var(--mono,monospace);justify-items:center;gap:13px;padding:20px 20px 18px;display:grid;box-shadow:6px 6px #00000073}.loaderBrand{border-bottom:2px solid rgb(var(--line,125 125 125)/.55);align-items:center;gap:10px;width:100%;padding-bottom:12px;display:flex}.loaderSigil{color:#241a10;width:34px;height:34px;font:900 20px var(--head,sans-serif);background:#d2aa68;border:2px solid #87683e;place-items:center;display:grid;box-shadow:3px 3px #634827}.loaderBrand b,.loaderBrand small{display:block}.loaderBrand b{font:900 13px var(--head,sans-serif);letter-spacing:.05em}.loaderBrand small,.loaderHint{color:var(--muted,#918a82);font:700 9px var(--mono,monospace);letter-spacing:.12em}.loaderChest{background:#211e1a;border:3px solid #75634c;grid-template-rows:repeat(3,12px);grid-template-columns:repeat(3,12px);gap:2px;margin:5px 0;padding:8px;display:grid;box-shadow:4px 4px #0006}.loaderChest i{background:#a67a42;animation:.8s steps(2,end) infinite ld}.loaderChest i:nth-child(3n){background:#cfaa67}.loaderChest i:nth-child(2),.loaderChest i:nth-child(5),.loaderChest i:nth-child(8){animation-delay:.15s}.loaderTitle{font:800 13px var(--head,sans-serif);text-align:center}.loaderTrack{border:2px solid rgb(var(--line,125 125 125));background:rgb(var(--base,10 12 16));width:100%;height:9px;overflow:hidden}.loaderTrack i{background:#c69b5d;width:38%;height:100%;animation:1.6s steps(7,end) infinite loadTrack;display:block}@keyframes loadTrack{0%{translate:-105%}to{translate:280%}}@media (prefers-reduced-motion:reduce){.loaderChest i,.loaderTrack i{animation-duration:3s}}</style>
-  <script type="module" crossorigin src="./assets/index-BquZEKLt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-PoWEQv8k.css">
+<script>try{const p=JSON.parse(localStorage.getItem('castia.preferences')||'{}'),d=document.documentElement;if(p.theme)d.dataset.theme=p.theme;const n=new Date(),m=n.getMonth(),y=n.getFullYear()+(m===11?1:0),c=m===11?(n.getDate()<=29?'christmas':'newyear'):m===0&&n.getDate()<=2?'newyear':'',s=p.seasonFor===(c||'regular')+'-'+y?p.season:c;if(s)d.dataset.season=s;}catch{}</script>
+<style>@font-face{font-family:Unbounded Variable;src:url(fonts/unbounded.woff2)format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Geist Mono Variable;src:url(fonts/geist-mono.woff2)format("woff2");font-weight:100 900;font-display:swap}:root{--base:239 231 217;--surface:248 242 232;--ink:#1b1814;--muted:#6b6259;--line:83 70 55;--head:"Unbounded Variable","Unbounded",sans-serif;--mono:"Geist Mono Variable","Geist Mono",ui-monospace,monospace}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--base:10 12 16;--surface:18 21 26;--ink:#f7f4ef;--muted:#918a82;--line:255 255 255}}:root[data-theme=dark]{--base:10 12 16;--surface:18 21 26;--ink:#f7f4ef;--muted:#918a82;--line:255 255 255}:root[data-season=christmas]{--base:218 230 235;--surface:248 251 251;--ink:#132621;--muted:#4d625c;--line:40 82 80}@media (prefers-color-scheme:dark){:root[data-season=christmas]:not([data-theme=light]){--base:7 16 26;--surface:15 34 35;--ink:#f4f8f6;--muted:#8ea59f;--line:196 232 222}}:root[data-season=christmas][data-theme=dark]{--base:7 16 26;--surface:15 34 35;--ink:#f4f8f6;--muted:#8ea59f;--line:196 232 222}html:not([data-game-ready]){overscroll-behavior:none;overflow:hidden}html:not([data-game-ready]) body{width:100%;position:fixed;inset:0;overflow:hidden}#loader{touch-action:none;overflow:hidden}@keyframes ld{50%{opacity:.35;translate:0 -2px}}html:not([data-game-ready]),html:not([data-game-ready]) body{overscroll-behavior:none;scrollbar-width:none;height:100%;overflow:hidden!important}html:not([data-game-ready]) body>:not(#loader){contain:paint;max-width:100vw}#loader{touch-action:none;height:100dvh;overflow:hidden}#loader.done{opacity:0;visibility:hidden;pointer-events:none}.loaderCard{border:3px solid rgb(var(--line,125 125 125));background:rgb(var(--surface,32 34 38));width:min(310px,100vw - 36px);color:var(--ink,#f4f0e9);font-family:var(--mono,monospace);justify-items:center;gap:13px;padding:20px 20px 18px;display:grid;box-shadow:6px 6px #00000073}.loaderBrand{border-bottom:2px solid rgb(var(--line,125 125 125)/.55);align-items:center;gap:10px;width:100%;padding-bottom:12px;display:flex}.loaderSigil{color:#241a10;width:34px;height:34px;font:900 20px var(--head,sans-serif);background:#d2aa68;border:2px solid #87683e;place-items:center;display:grid;box-shadow:3px 3px #634827}.loaderBrand b,.loaderBrand small{display:block}.loaderBrand b{font:900 13px var(--head,sans-serif);letter-spacing:.05em}.loaderBrand small,.loaderHint{color:var(--muted,#918a82);font:700 9px var(--mono,monospace);letter-spacing:.12em}.loaderChest{background:#211e1a;border:3px solid #75634c;grid-template-rows:repeat(3,12px);grid-template-columns:repeat(3,12px);gap:2px;margin:5px 0;padding:8px;display:grid;box-shadow:4px 4px #0006}.loaderChest i{background:#a67a42;animation:.8s steps(2,end) infinite ld}.loaderChest i:nth-child(3n){background:#cfaa67}.loaderChest i:nth-child(2),.loaderChest i:nth-child(5),.loaderChest i:nth-child(8){animation-delay:.15s}.loaderTitle{font:800 13px var(--head,sans-serif);text-align:center}.loaderTrack{border:2px solid rgb(var(--line,125 125 125));background:rgb(var(--base,10 12 16));width:100%;height:9px;overflow:hidden}.loaderTrack i{background:#c69b5d;width:38%;height:100%;animation:1.6s steps(7,end) infinite loadTrack;display:block}@keyframes loadTrack{0%{translate:-105%}to{translate:280%}}@media (prefers-reduced-motion:reduce){.loaderChest i,.loaderTrack i{animation-duration:3s}}</style>
+  <script type="module" crossorigin src="./assets/index-BlEhebzh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RZpq3rP7.css">
 </head>
 <body>
 <div id="loader" aria-live="polite" aria-label="Preparing the chest" style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:rgb(var(--base,10 12 16));transition:opacity .35s ease,visibility .35s">
@@ -28,11 +28,11 @@
 <div id="helpPop" class="helpPop" role="dialog" aria-label="Keyboard shortcuts" hidden>
   <strong>Shortcuts</strong>
   <ul>
-    <li><kbd>Space</kbd><span>Open chest / Skip spin</span></li>
+    <li><kbd>Space</kbd><span>Open chest / Skip</span></li>
     <li><kbd>Q</kbd><span>Toggle Quick open</span></li>
     <li><kbd>M</kbd><span>Mute / Unmute sound</span></li>
     <li><kbd>T</kbd><span>Switch Light / Dark theme</span></li>
-    <li><kbd>X</kbd><span>Christmas theme on / off</span></li>
+    <li><kbd>X</kbd><span>Holiday theme on / off</span></li>
     <li><kbd>H</kbd><span>Show / hide HUD</span></li>
     <li><kbd>F</kbd><span>Toggle fullscreen</span></li>
     <li><kbd>?</kbd><span>Toggle this legend</span></li>
@@ -47,8 +47,6 @@
       <canvas id="air" aria-hidden="true"></canvas>
       <div class="vignette"></div>
       <div class="pad" aria-hidden="true"></div>
-      <div class="reel" id="reel" aria-hidden="true"><div class="strip" id="strip"></div></div>
-      <div class="marker" id="marker"></div>
       <button class="chestBox" id="chestBox" aria-label="Open the chest">
         <span class="rig"><span class="float"><span class="chest" id="chest">
           <span class="box base"><span class="face front"></span><span class="face back"></span><span class="face left"></span><span class="face right"></span><span class="face floor"></span><span class="face bed"></span><span class="loot" id="loot"></span></span>
@@ -62,7 +60,12 @@
       <button class="toggle" id="open3" type="button">Unlock ×3 · 400</button>
       <label class="toggle"><input type="checkbox" id="quick">Quick open</label>
     </div>
-    <div class="wrap" style="width:100%;position:relative">
+  </div>
+  <p id="said" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+  <section class="wrap run">
+    <div class="head"><h2 class="s">Your Run</h2></div>
+    <div>
       <dl class="ledger">
         <div><dt>Chests opened</dt><dd id="sOpened">0</dd></div>
         <div><dt>Collection</dt><dd id="sGot"></dd><div class="meter"><i id="meter"></i></div></div>
@@ -70,8 +73,7 @@
         <div><dt>Prismatics</dt><dd id="sPris">0</dd></div>
       </dl>
     </div>
-  </div>
-  <p id="said" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  </section>
 
   <section class="wrap">
     <div class="head"><h2 class="s">Recent Pulls</h2></div>
